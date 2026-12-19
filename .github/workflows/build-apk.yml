@@ -13,7 +13,7 @@ jobs:
       - name: Unzip Native Android project
         run: |
           ls -la
-          unzip -o "CoachCareer2027_Native_Android (3).zip" -d project
+          unzip -o "CoachCareer2027_Native_Android_v1.3.0.zip" -d project
           cd project && ls -la
 
       - name: Set up JDK 17
@@ -46,12 +46,13 @@ jobs:
           KEY_PASSWORD: coach2027
         run: |
           gradle assembleRelease --no-daemon
-          cp app/build/outputs/apk/release/app-release.apk ../CoachCareer2027-v1.2.0-Native.apk
-          ls -lh ../CoachCareer2027-v1.2.0-Native.apk
+          cp app/build/outputs/apk/release/app-release.apk ../CoachCareer2027-v1.3.0-Native.apk
+          ls -lh ../CoachCareer2027-v1.3.0-Native.apk
 
       - name: Upload Native APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: CoachCareer2027-v1.2.0-Native-APK
-          path: CoachCareer2027-v1.2.0-Native.apk
+          name: CoachCareer2027-v1.3.0-Native-APK
+          path: CoachCareer2027-v1.3.0-Native.apk
           retention-days: 30
+
